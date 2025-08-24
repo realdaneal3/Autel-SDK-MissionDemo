@@ -1,0 +1,77 @@
+package org.webrtc;
+
+import androidx.annotation.Nullable;
+import com.autel.base.proguard.p0;
+import java.util.ArrayList;
+import java.util.List;
+
+/* loaded from: expose-release.aar:classes.jar:org/webrtc/MediaConstraints.class */
+public class MediaConstraints {
+    public final List<KeyValuePair> mandatory = new ArrayList();
+    public final List<KeyValuePair> optional = new ArrayList();
+
+    /* loaded from: expose-release.aar:classes.jar:org/webrtc/MediaConstraints$KeyValuePair.class */
+    public static class KeyValuePair {
+        private final String key;
+        private final String value;
+
+        public KeyValuePair(String str, String str2) {
+            this.key = str;
+            this.value = str2;
+        }
+
+        @CalledByNative("KeyValuePair")
+        public String getKey() {
+            return this.key;
+        }
+
+        @CalledByNative("KeyValuePair")
+        public String getValue() {
+            return this.value;
+        }
+
+        public String toString() {
+            return this.key + ": " + this.value;
+        }
+
+        public boolean equals(@Nullable Object obj) {
+            if (this == obj) {
+                return true;
+            }
+            if (obj == null || getClass() != obj.getClass()) {
+                return false;
+            }
+            KeyValuePair keyValuePair = (KeyValuePair) obj;
+            return this.key.equals(keyValuePair.key) && this.value.equals(keyValuePair.value);
+        }
+
+        public int hashCode() {
+            return this.value.hashCode() + this.key.hashCode();
+        }
+    }
+
+    private static String stringifyKeyValuePairList(List<KeyValuePair> list) {
+        StringBuilder sb = new StringBuilder("[");
+        for (KeyValuePair keyValuePair : list) {
+            if (sb.length() > 1) {
+                sb.append(", ");
+            }
+            sb.append(keyValuePair.toString());
+        }
+        return sb.append("]").toString();
+    }
+
+    public String toString() {
+        return p0.a("mandatory: ").append(stringifyKeyValuePairList(this.mandatory)).append(", optional: ").append(stringifyKeyValuePairList(this.optional)).toString();
+    }
+
+    @CalledByNative
+    public List<KeyValuePair> getMandatory() {
+        return this.mandatory;
+    }
+
+    @CalledByNative
+    public List<KeyValuePair> getOptional() {
+        return this.optional;
+    }
+}

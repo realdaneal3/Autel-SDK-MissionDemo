@@ -1,0 +1,344 @@
+# Add project specific ProGuard rules here.
+# You can control the set of applied configuration files using the
+# proguardFiles setting in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+# Uncomment this to preserve the line number information for
+# debugging stack traces.
+#-keepattributes SourceFile,LineNumberTable
+
+# If you keep the line number information, uncomment this to
+# hide the original source file name.
+#-renamesourcefileattribute SourceFile
+
+#
+-keep class com.autel.drone.sdk.vmodelx.**{*;}
+-keep class com.google.protobuf.**{*;}
+-keep class com.autel.drone.sdk.vmodelx.nest.entity.**{*;}
+
+#dronecenter
+-keep class de.** { *; }
+-keep class io.netty.** { *; }
+-keep class com.autel.AutelNet2.** { *; }
+-keep class com.autel.bean.** { *; }
+-keep class com.autel.utils.** { *; }
+-keep class com.autel.webrtc.** { *; }
+-keep class org.webrtc.** { *; }
+-keep class com.autel.drone.sdk.algor.** { *; }
+-keep class com.autel.drone.sdk.libbase.callback.** { *; }
+-keep class com.autel.AutelBaseApplication
+-keepclassmembers class com.autel.AutelBaseApplication {
+   public *;
+}
+
+#libbase
+-keep class com.autel.internal.mission.** { *; }
+-keep class com.autel.lib.jniHelper.** { *; }
+-keep class com.autel.modelblib.lib.domain.model.** { *; }
+-keep class com.autel.sdk.mission.wp.** { *; }
+-keep class com.autel.sdk.store.** { *; }
+-keep class com.autel.drone.sdk.libbase.error.** { *; }
+-keep class com.autel.drone.sdk.log.** { *; }
+-keep class com.autel.drone.sdk.store.** { *; }
+-keep class com.autel.drone.sdk.http.** { *; }
+#mediacenter
+-keep class com.autel.video.VideoSource
+-keepclassmembers class com.autel.video.VideoSource {
+   public *;
+}
+-keep class com.autel.module_player.player.** { *; }
+-keep class com.autel.rtmp.** { *; }
+#protocol
+-keep class autel.protocol.** { *; }
+-keep class com.autel.drone.sdk.pbprotocol.** { *; }
+-keep class com.autel.drone.sdk.pbprotocol.interaction.msg.BaseProtoMsg
+-keepclassmembers class com.autel.drone.sdk.pbprotocol.interaction.msg.BaseProtoMsg {
+   public *;
+}
+#upgrade
+-keep class com.autel.drone.sdk.vmodelx.module.upgrade.** { *; }
+-keep class com.autel.drone.sdk.vmodelx.module.upgrade.bean.** { *; }
+-keep class com.autel.drone.sdk.vmodelx.module.upgrade.bean.ota.** { *; }
+-keep class com.autel.drone.sdk.vmodelx.module.upgrade.bean.upload.** { *; }
+-keep class com.autel.drone.sdk.vmodelx.module.upgrade.** { *; }
+#authority
+-keep class com.autel.drone.sdk.vmodelx.module.authority.bean.** { *; }
+#Cameras
+-keep class com.autel.drone.sdk.vmodelx.module.camera.bean.** { *; }
+#nest
+-keep class com.autel.drone.sdk.vmodelx.nest.entity.** { *; }
+
+
+# Add project specific ProGuard rules here.
+# You can control the set of applied configuration files using the
+# proguardFiles setting in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+# Uncomment this to preserve the line number information for
+# debugging stack traces.
+#-keepattributes SourceFile,LineNumberTable
+
+# If you keep the line number information, uncomment this to
+# hide the original source file name.
+#-renamesourcefileattribute SourceFile
+#将本模块混淆的类统一到该目录，避免与其它模块混淆后目录重合，如都为a.b.c
+-repackageclasses com.autel.drone.proguard
+
+# Add project specific ProGuard rules here.
+# You can control the set of applied configuration files using the
+# proguardFiles setting in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+# Uncomment this to preserve the line number information for
+# debugging stack traces.
+#-keepattributes SourceFile,LineNumberTable
+
+# If you keep the line number information, uncomment this to
+# hide the original source file name.
+#-renamesourcefileattribute SourceFile
+-keep class com.autel.netty.AutelApplicationManager
+-keepclassmembers class com.autel.netty.AutelApplicationManager {
+   public *;
+}
+
+
+# Add project specific ProGuard rules here.
+# You can control the set of applied configuration files using the
+# proguardFiles setting in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+# Uncomment this to preserve the line number information for
+# debugging stack traces.
+#-keepattributes SourceFile,LineNumberTable
+
+# If you keep the line number information, uncomment this to
+# hide the original source file name.
+#-renamesourcefileattribute SourceFile
+#将本模块混淆的类统一到该目录，避免与其它模块混淆后目录重合，如都为a.b.c
+-repackageclasses com.autel.protpcol.proguard
+
+-keep class autel.protocol.** { *; }
+-keep class com.autel.drone.sdk.pbprotocol.interaction.msg.BaseProtoMsg
+
+# Add project specific ProGuard rules here.
+# You can control the set of applied configuration files using the
+# proguardFiles setting in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+# Uncomment this to preserve the line number information for
+# debugging stack traces.
+#-keepattributes SourceFile,LineNumberTable
+
+# If you keep the line number information, uncomment this to
+# hide the original source file name.
+#-renamesourcefileattribute SourceFile
+#将本模块混淆的类统一到该目录，避免与其它模块混淆后目录重合，如都为a.b.c
+-repackageclasses com.autel.linkage.proguard
+
+# Add project specific ProGuard rules here.
+# You can control the set of applied configuration files using the
+# proguardFiles setting in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+# Uncomment this to preserve the line number information for
+# debugging stack traces.
+#-keepattributes SourceFile,LineNumberTable
+
+# If you keep the line number information, uncomment this to
+# hide the original source file name.
+#-renamesourcefileattribute SourceFile
+#将本模块混淆的类统一到该目录，避免与其它模块混淆后目录重合，如都为a.b.c
+-repackageclasses com.autel.base.proguard
+-keep class com.autel.internal.mission.** { *; }
+-keep class com.autel.lib.jniHelper.** { *; }
+-keep class com.autel.modelblib.lib.domain.model.** { *; }
+-keep class com.autel.sdk.mission.wp.** { *; }
+-keep class com.autel.drone.sdk.libbase.error.** { *; }
+
+
+
+# Add project specific ProGuard rules here.
+# You can control the set of applied configuration files using the
+# proguardFiles setting in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+# Uncomment this to preserve the line number information for
+# debugging stack traces.
+#-keepattributes SourceFile,LineNumberTable
+
+# If you keep the line number information, uncomment this to
+# hide the original source file name.
+#-renamesourcefileattribute SourceFile
+#将本模块混淆的类统一到该目录，避免与其它模块混淆后目录重合，如都为a.b.c
+-repackageclasses com.autel.drone.proguard
+
+# Add project specific ProGuard rules here.
+# You can control the set of applied configuration files using the
+# proguardFiles setting in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+# Uncomment this to preserve the line number information for
+# debugging stack traces.
+#-keepattributes SourceFile,LineNumberTable
+
+# If you keep the line number information, uncomment this to
+# hide the original source file name.
+#-renamesourcefileattribute SourceFile
+-keep class com.autel.netty.AutelApplicationManager
+-keepclassmembers class com.autel.netty.AutelApplicationManager {
+   public *;
+}
+
+
+# Add project specific ProGuard rules here.
+# You can control the set of applied configuration files using the
+# proguardFiles setting in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+# Uncomment this to preserve the line number information for
+# debugging stack traces.
+#-keepattributes SourceFile,LineNumberTable
+
+# If you keep the line number information, uncomment this to
+# hide the original source file name.
+#-renamesourcefileattribute SourceFile
+#将本模块混淆的类统一到该目录，避免与其它模块混淆后目录重合，如都为a.b.c
+-repackageclasses com.autel.protpcol.proguard
+
+-keep class autel.protocol.** { *; }
+-keep class com.autel.drone.sdk.pbprotocol.interaction.msg.BaseProtoMsg
+
+# Add project specific ProGuard rules here.
+# You can control the set of applied configuration files using the
+# proguardFiles setting in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+# Uncomment this to preserve the line number information for
+# debugging stack traces.
+#-keepattributes SourceFile,LineNumberTable
+
+# If you keep the line number information, uncomment this to
+# hide the original source file name.
+#-renamesourcefileattribute SourceFile
+#将本模块混淆的类统一到该目录，避免与其它模块混淆后目录重合，如都为a.b.c
+-repackageclasses com.autel.linkage.proguard
+
+# Add project specific ProGuard rules here.
+# You can control the set of applied configuration files using the
+# proguardFiles setting in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+# Uncomment this to preserve the line number information for
+# debugging stack traces.
+#-keepattributes SourceFile,LineNumberTable
+
+# If you keep the line number information, uncomment this to
+# hide the original source file name.
+#-renamesourcefileattribute SourceFile
+#将本模块混淆的类统一到该目录，避免与其它模块混淆后目录重合，如都为a.b.c
+-repackageclasses com.autel.base.proguard
+-keep class com.autel.internal.mission.** { *; }
+-keep class com.autel.lib.jniHelper.** { *; }
+-keep class com.autel.modelblib.lib.domain.model.** { *; }
+-keep class com.autel.sdk.mission.wp.** { *; }
+-keep class com.autel.drone.sdk.libbase.error.** { *; }
+

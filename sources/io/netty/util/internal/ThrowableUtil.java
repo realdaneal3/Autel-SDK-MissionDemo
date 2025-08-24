@@ -1,0 +1,62 @@
+package io.netty.util.internal;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.PrintStream;
+import java.util.Iterator;
+import java.util.List;
+
+/* loaded from: expose-release.aar:classes.jar:io/netty/util/internal/ThrowableUtil.class */
+public final class ThrowableUtil {
+    private ThrowableUtil() {
+    }
+
+    public static <T extends Throwable> T unknownStackTrace(T t, Class<?> cls, String str) {
+        t.setStackTrace(new StackTraceElement[]{new StackTraceElement(cls.getName(), str, null, -1)});
+        return t;
+    }
+
+    public static String stackTraceToString(Throwable th) throws IOException {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        PrintStream printStream = new PrintStream(byteArrayOutputStream);
+        th.printStackTrace(printStream);
+        printStream.flush();
+        try {
+            String str = new String(byteArrayOutputStream.toByteArray());
+            try {
+                byteArrayOutputStream.close();
+            } catch (IOException unused) {
+            }
+            return str;
+        } catch (Throwable th2) {
+            try {
+                byteArrayOutputStream.close();
+            } catch (IOException unused2) {
+            }
+            throw th2;
+        }
+    }
+
+    public static boolean haveSuppressed() {
+        return PlatformDependent.javaVersion() >= 7;
+    }
+
+    @SuppressJava6Requirement(reason = "Throwable addSuppressed is only available for >= 7. Has check for < 7.")
+    public static void addSuppressed(Throwable th, Throwable th2) {
+        if (haveSuppressed()) {
+            th.addSuppressed(th2);
+        }
+    }
+
+    public static void addSuppressedAndClear(Throwable th, List<Throwable> list) {
+        addSuppressed(th, list);
+        list.clear();
+    }
+
+    public static void addSuppressed(Throwable th, List<Throwable> list) {
+        Iterator<Throwable> it = list.iterator();
+        while (it.hasNext()) {
+            addSuppressed(th, it.next());
+        }
+    }
+}

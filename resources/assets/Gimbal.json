@@ -1,0 +1,52 @@
+{
+
+    "gimbals": {
+        "XL801": {
+            "Zoom": 0,
+            "Thermal": 1
+        },
+        "XL802": {
+            "Zoom": 0,
+            "Thermal": 1
+        },
+        "XL811": {
+            "WideAngle": 0,
+            "NightVision": 1,
+            "Thermal": 2
+        },
+        "XL821": {
+            "Visible": 0
+        },
+        "XL822": {
+            "Visible": 0
+        },
+        "XL705": {
+            "WideAngle": 0
+        },
+        "XL709": {
+            "WideAngle": 0,
+            "Thermal": 1
+        },
+        "XL730": {
+            "WideAngle": 0,
+            "TeleZoom": 1,
+            "Thermal": 2
+        },
+        "XL715": {
+            "WideAngle": 0,
+            "TeleZoom": 1,
+            "Thermal": 2
+        },
+        "XL716": {
+            "WideAngle": 0,
+            "TeleZoom": 1,
+            "Thermal": 2
+        },
+        "XL732": {
+            "TeleZoom": 1,
+            "TeleThermal": 3
+        }
+    }
+
+}
+
